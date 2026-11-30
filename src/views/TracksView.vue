@@ -1,6 +1,7 @@
 <script setup>
 import { TRACKS } from '@/data/tracks'
 import { topicsByTrack } from '@/data/webTheory'
+import {EXAM_SOURCE} from '@/data/examUpdate'
 </script>
 
 <template>
@@ -8,8 +9,7 @@ import { topicsByTrack } from '@/data/webTheory'
     <header>
       <h1 class="text-2xl font-extrabold text-slate-900">Два трека экзамена</h1>
       <p class="mt-1 max-w-2xl text-slate-500">
-        Экзамен состоит из двух самостоятельных вопросов. Материалы и прогресс будут храниться раздельно,
-        а перед экзаменом их можно будет соединить в смешанной тренировке.
+        Актуальные билеты: 20 тем по технологии и 11 по UX/UI. Два блока можно соединить в смешанной тренировке.
       </p>
     </header>
 
@@ -30,5 +30,6 @@ import { topicsByTrack } from '@/data/webTheory'
         </li>
       </ol>
     </section>
+    <a :href="EXAM_SOURCE" target="_blank" rel="noreferrer" class="card p-4 text-sm text-brand-700 underline">Актуальный список билетов на сайте ИТМО ↗</a>
   </div>
 </template>

@@ -1,6 +1,7 @@
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
+import ThemeControl from './ThemeControl.vue'
 const route = useRoute()
 const open = ref(false)
 const activeGroup = ref(null)
@@ -42,7 +43,7 @@ onBeforeUnmount(()=>document.removeEventListener('pointerdown',outside))
         </div>
         <RouterLink to="/coursework" class="group-trigger" :class="{selected:route.path === '/coursework'}" :aria-current="route.path === '/coursework' ? 'page' : undefined">Курсовая</RouterLink>
       </nav>
-      <button type="button" class="btn-secondary mobile-trigger" :aria-expanded="open" aria-controls="mobile-navigation" @click="open = !open"><span aria-hidden="true" class="material-symbols-rounded">{{ open?'close':'menu' }}</span><span class="sr-only">Меню</span></button>
+      <div class="flex items-center gap-2"><ThemeControl/><button type="button" class="btn-secondary mobile-trigger" :aria-expanded="open" aria-controls="mobile-navigation" @click="open = !open"><span aria-hidden="true" class="material-symbols-rounded">{{ open?'close':'menu' }}</span><span class="sr-only">Меню</span></button></div>
     </div>
     <Transition name="nav-panel"><nav v-show="open" id="mobile-navigation" class="mobile-nav" aria-label="Мобильная навигация"><RouterLink to="/" class="block px-3 py-3">Главная</RouterLink><RouterLink to="/coursework" class="block rounded-lg px-3 py-3" :aria-current="route.path === '/coursework' ? 'page' : undefined">Курсовая работа</RouterLink><section v-for="group in groups" :key="group.id"><h2>{{ group.label }}</h2><RouterLink v-for="link in group.links" :key="link.to" :to="link.to" :aria-current="route.path === link.to ? 'page' : undefined">{{ link.label }}</RouterLink></section></nav></Transition>
   </header>

@@ -6,6 +6,7 @@ import RichText from '@/components/RichText.vue'
 import { useWebProgressStore } from '@/store/webProgress'
 import { notifyProgress } from '@/store/notifications'
 import StudyNote from '@/components/StudyNote.vue'
+import LearningSources from '@/components/LearningSources.vue'
 
 const store = useWebProgressStore()
 store.rememberActivity('/practice', 'Экзаменационный ответ')
@@ -115,6 +116,8 @@ function trackTitle(id) { return TRACKS.find((track) => track.id === id)?.shortT
             <li v-for="step in topic.answerOutline" :key="step"><RichText :text="step" /></li>
           </ol>
           <StudyNote v-if="topic.pitfalls?.length" class="mt-4" kind="errors" :items="[topic.pitfalls[0]]" />
+          <StudyNote v-if="topic.plain" class="mt-4" :text="topic.plain" />
+          <LearningSources :sources="topic.sources" />
         </div>
       </div>
     </section>

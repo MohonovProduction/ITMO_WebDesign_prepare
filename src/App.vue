@@ -1,21 +1,32 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, onBeforeUnmount, ref } from 'vue'
 import AppHeader from '@/components/AppHeader.vue'
 import DailyWarmup from '@/components/DailyWarmup.vue'
 import ProgressToast from '@/components/ProgressToast.vue'
 import { useWebProgressStore } from '@/store/webProgress'
+import {PROGRESS_KEY} from '@/utils/webProgress'
+import {currentRelease} from '@/data/releases'
+import WhatsNew from '@/components/WhatsNew.vue'
+import StorageStatus from '@/components/StorageStatus.vue'
 
 const store = useWebProgressStore()
+const newsOpen=ref(!store.seenReleases.includes(currentRelease.id))
+function sync(event){if(event.type==='focus'||event.key===PROGRESS_KEY||event.key===null)store.syncFromStorage()}
 
 onMounted(() => {
   store.recordPrepDay()
   store.persist()
+  if(newsOpen.value)store.markReleaseSeen(currentRelease.id)
+  window.addEventListener('storage',sync)
+  window.addEventListener('focus',sync)
 })
+onBeforeUnmount(() => {window.removeEventListener('storage',sync);window.removeEventListener('focus',sync)})
 </script>
 
 <template>
   <AppHeader />
-  <DailyWarmup />
+  <WhatsNew v-model="newsOpen" />
+  <DailyWarmup :enabled="!newsOpen" />
   <ProgressToast />
   <p v-if="store.storageError" role="status" class="mx-auto mt-4 w-full max-w-5xl rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{{ store.storageError }}</p>
 
@@ -31,7 +42,8 @@ onMounted(() => {
     <div class="mx-auto flex w-full max-w-5xl flex-col items-center gap-3 px-4 py-6 text-center sm:px-6">
       <p class="text-sm font-medium text-slate-600">Разработано с любовью к дизайну <span class="material-symbols-rounded text-gradient" style="font-size: 1.6rem">favorite</span></p>
       <p class="text-xs text-slate-400">Университет ИТМО, Санкт-Петербург, 2026</p>
-      <p class="mt-1 text-[11px] text-slate-300">Черновой этап · структура экзамена и карта тем</p>
+      <StorageStatus/>
+      <button class="btn-secondary" @click="newsOpen = true">Что нового?</button>
     </div>
   </footer>
 </template>

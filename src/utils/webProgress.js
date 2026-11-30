@@ -5,6 +5,7 @@ export function sanitizeProgress(value) {
   const data = object(value) ? value : {}
   return {
     version: 1,
+    seenReleases: Array.isArray(data.seenReleases) ? [...new Set(data.seenReleases.filter(id => typeof id === 'string'))] : [],
     coursework: object(data.coursework) ? Object.fromEntries(Object.entries(data.coursework).filter(([id, done]) => id && done === true)) : {},
     learnedTopics: Array.isArray(data.learnedTopics) ? [...new Set(data.learnedTopics.filter(id => typeof id === 'string'))] : [],
     exercises: object(data.exercises) ? Object.fromEntries(Object.entries(data.exercises).filter(([id, r]) => id && object(r) && Number.isInteger(r.attempts) && r.attempts > 0 && Number.isInteger(r.correctAttempts) && r.correctAttempts >= 0 && r.correctAttempts <= r.attempts && Number.isFinite(r.at)).map(([id, r]) => [id, { attempts: r.attempts, correctAttempts: r.correctAttempts, at: r.at }])) : {},
@@ -32,4 +33,12 @@ export function loadWebProgress(storage) {
 export function saveWebProgress(storage, data) {
   try { storage.setItem(PROGRESS_KEY, JSON.stringify(sanitizeProgress(data))); return '' }
   catch { return 'Не удалось сохранить прогресс. Он доступен в этой сессии, но может исчезнуть после закрытия страницы.' }
+}
+// Изменяем только выбранное поле актуальной записи, а не всю старую копию вкладки.
+export function updateWebProgress(storage, current, change, memoryOnly = false) {
+  const loaded = memoryOnly ? {data:sanitizeProgress(current),error:''} : loadWebProgress(storage)
+  const data = loaded.error ? sanitizeProgress(current) : loaded.data
+  change(data)
+  const error = loaded.error || (memoryOnly ? '' : saveWebProgress(storage,data))
+  return {data,error,readBlocked:!!loaded.error}
 }

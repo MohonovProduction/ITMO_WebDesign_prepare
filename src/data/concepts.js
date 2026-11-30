@@ -1,11 +1,13 @@
 import { expandedConcepts } from './expandedConcepts.js'
 import { cssLearning } from './cssLearning.js'
+import { newExamConcepts } from './examUpdate.js'
 import { teamConcepts } from './teamLanguage.js'
 // Единственный источник определений. ID учебных карточек остаются стабильными.
 function concept(id, deck, question, definition, examRefs) {
   return { id, deck, question, definition, examRefs }
 }
 const studyConcepts = [
+  ...newExamConcepts,
   ...teamConcepts,
   ...cssLearning,
   ...expandedConcepts,

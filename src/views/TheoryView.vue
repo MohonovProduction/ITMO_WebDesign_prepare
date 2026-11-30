@@ -11,6 +11,7 @@ import { trainersForTopic } from '@/data/trainers'
 import { theoryBranches, theoryForTopic, topicsForTicket } from '@/data/theoryTopics'
 import { cssLearning } from '@/data/cssLearning'
 import StudyNote from '@/components/StudyNote.vue'
+import LearningSources from '@/components/LearningSources.vue'
 import { plainExplanations, ticketPlainExplanations } from '@/data/plainExplanations'
 import { notifyProgress } from '@/store/notifications'
 import { celebrate } from '@/utils/celebration'
@@ -81,10 +82,11 @@ watch(() => route.query.track, (track) => {
         <article v-for="concept in content.concepts" :key="concept.id" class="card p-5">
           <h3 class="font-bold"><RichText :text="concept.question" /></h3><div class="mt-3 text-sm leading-relaxed"><RichText :text="concept.definition" /></div>
           <template v-if="concept.supplemental"><p class="mt-3 text-xs text-slate-500">Дополнение к курсу · {{ concept.scope || 'Сравнение понятий' }}</p><div class="mt-4 rounded-xl bg-brand-50 p-4 text-sm"><h4 class="mb-2 font-semibold">Пример из дизайн-команды</h4><RichText :text="concept.example" /></div><StudyNote class="mt-4" kind="errors" :items="[concept.pitfall]" /><div class="mt-3 flex flex-wrap gap-3"><a v-for="source in concept.sources" :key="source.url" :href="source.url" target="_blank" rel="noreferrer" class="text-sm text-brand-700 underline">{{ source.label }} ↗</a></div></template>
-          <p v-else class="mt-3 text-xs text-slate-500">{{ cssLearning.some(c => c.id === concept.id) ? 'Дополнительное пояснение · MDN' : 'База курса · ' + [...new Set(concept.examRefs.map(id => id.startsWith('tech') ? 'Блок 1: технология' : 'Блок 2: UX/UI'))].join(' · ') }}</p>
+          <p v-else-if="!concept.sources" class="mt-3 text-xs text-slate-500">{{ cssLearning.some(c => c.id === concept.id) ? 'Дополнительное пояснение · MDN' : 'База курса · ' + [...new Set(concept.examRefs.map(id => id.startsWith('tech') ? 'Блок 1: технология' : 'Блок 2: UX/UI'))].join(' · ') }}</p>
+          <LearningSources :sources="concept.sources" />
           <a v-if="concept.mdn" :href="concept.mdn" target="_blank" rel="noreferrer" class="mt-3 inline-block text-sm text-brand-700 underline">Подробнее на MDN ↗</a>
         </article>
-        <article v-for="lesson in content.lessons" :key="lesson.id" class="card p-5"><p class="mb-2 text-xs text-slate-500">{{ lesson.trackId === 'tech' ? 'Блок 1: технология' : 'Блок 2: UX/UI' }} · вопрос {{ lesson.number }}</p><h3 class="font-bold">{{ lesson.title }}</h3><div class="mt-3 text-sm"><RichText :text="lesson.definition" /></div><ul class="mt-3 list-disc space-y-2 pl-5 text-sm"><li v-for="step in lesson.answerOutline" :key="step"><RichText :text="step" /></li></ul><StudyNote v-if="lesson.pitfalls?.length" class="mt-4" kind="errors" :items="lesson.pitfalls" /></article>
+        <article v-for="lesson in content.lessons" :key="lesson.id" class="card p-5"><p class="mb-2 text-xs text-slate-500">{{ lesson.trackId === 'tech' ? 'Блок 1: технология' : 'Блок 2: UX/UI' }} · {{lesson.archived ? 'Дополнительная тема, вне актуальных билетов' : 'вопрос ' + lesson.number}}</p><h3 class="font-bold">{{ lesson.title }}</h3><div class="mt-3 text-sm"><RichText :text="lesson.definition" /></div><StudyNote v-if="lesson.plain" class="mt-4" :text="lesson.plain"/><LearningSources :sources="lesson.sources"/><ul class="mt-3 list-disc space-y-2 pl-5 text-sm"><li v-for="step in lesson.answerOutline" :key="step"><RichText :text="step" /></li></ul><StudyNote v-if="lesson.pitfalls?.length" class="mt-4" kind="errors" :items="lesson.pitfalls" /></article>
       </TransitionGroup>
       <p v-if="!content.concepts.length && !content.lessons.length" class="card p-5">По этому запросу ничего не найдено.</p>
     </template>
@@ -124,6 +126,8 @@ watch(() => route.query.track, (track) => {
             <template v-if="topic.status === 'ready'">
               <div class="mt-3 flex flex-wrap gap-2"><RouterLink v-for="related in topicsForTicket(topic.id)" :key="related.id" :to="{path:'/theory',query:{topic:related.id}}" class="btn-secondary" @click="topicId = related.id; mode = 'topics'">Тема: {{ related.label }} →</RouterLink></div>
               <div class="mt-3 text-sm leading-relaxed text-slate-700"><RichText :text="topic.definition" /></div>
+              <StudyNote v-if="topic.plain" class="mt-4" :text="topic.plain" />
+              <LearningSources :sources="topic.sources" />
               <StudyNote v-if="ticketPlainExplanations[topic.id]" class="mt-4" :text="ticketPlainExplanations[topic.id]" />
               <div class="mt-2 text-sm text-slate-500"><span class="font-semibold text-slate-600">Зачем учить:</span> <RichText :text="topic.why" /></div>
               <details class="mt-4 rounded-xl bg-slate-50 p-4">

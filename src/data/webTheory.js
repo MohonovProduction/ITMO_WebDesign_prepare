@@ -1,4 +1,5 @@
 import { TRACKS } from './tracks.js'
+import { currentTechExam, newExamDetails } from './examUpdate.js'
 
 const techTopics = [
   'Устройство сайта и его аппаратно-программное окружение',
@@ -349,9 +350,9 @@ const topicDetails = {
   },
 }
 
-function toTopic(trackId, title, index) {
+function toTopic(trackId, title, index, id) {
   const track = TRACKS.find((item) => item.id === trackId)
-  const id = `${trackId}-${index + 1}`
+  const detail = newExamDetails[id] || topicDetails[id]
   return {
     id,
     trackId,
@@ -360,15 +361,18 @@ function toTopic(trackId, title, index) {
     status: 'planned',
     answerPlan: ['Определение', 'Зачем это нужно', 'Процесс или устройство', 'Пример', 'Типичные ошибки и связи'],
     track,
-    ...(topicDetails[id] || {}),
-    status: topicDetails[id] ? 'ready' : 'planned',
+    ...(detail || {}),
+    status: detail ? 'ready' : 'planned',
   }
 }
 
 export const webTheory = [
-  ...techTopics.map((title, index) => toTopic('tech', title, index)),
-  ...uxTopics.map((title, index) => toTopic('ux', title, index)),
+  ...currentTechExam.map(([id,title], index) => toTopic('tech', title, index, id)),
+  ...uxTopics.map((title, index) => toTopic('ux', title, index, `ux-${index+1}`)),
 ]
+export const archivedTheory = techTopics.map((title,index) => toTopic('tech',title,index,`tech-${index+1}`)).filter(t => !webTheory.some(active => active.id === t.id)).map(t => ({...t,archived:true,number:null}))
+export const allTheory = [...webTheory,...archivedTheory]
+export function examReferenceLabel(id) { const t = allTheory.find(t => t.id === id); return t ? t.archived ? 'Доп. тема: ' + t.title : `${t.trackId === 'tech' ? 'Технология' : 'UX/UI'} №${t.number}` : id }
 
 export function topicsByTrack(trackId) {
   return webTheory.filter((topic) => topic.trackId === trackId)

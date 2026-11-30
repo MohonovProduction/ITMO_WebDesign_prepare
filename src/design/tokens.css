@@ -1,0 +1,71 @@
+/* Semantic tokens: interface surfaces only. Teaching samples keep their authored colors. */
+:root {
+  --color-page:#ededf8; --color-surface:#ffffff; --color-raised:#f8fafc;
+  --color-soft:#edf2fa; --color-text:#243746; --color-muted:#526479;
+  --color-border:#cbd7e5; --color-accent:#425781; --color-on-accent:#ffffff;
+  --color-positive-bg:#edf8f4; --color-positive-text:#2c6655;
+  --color-warning-bg:#fff7e8; --color-warning-text:#694b18;
+  --color-info-bg:#edf8f7; --color-info-text:#2c5e5b;
+  --color-backdrop:#0f172a55; --color-code-bg:#0f172a;
+  --color-pattern:#c3ccea; --opacity-pattern:.5;
+  --page-gradient:linear-gradient(135deg,#b5d4e9b3,#b2b1ee66 48%,#afe2df99);
+  --shadow-overlay:0 12px 40px #35485a24;
+  --radius-panel:18px; --space-panel:20px; --motion-fast:160ms;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --color-page:#101721; --color-surface:#192332; --color-raised:#202d3e;
+  --color-soft:#29394d; --color-text:#e5edf5; --color-muted:#afbdd0;
+  --color-border:#41536a; --color-accent:#b5c8ff; --color-on-accent:#132036;
+  --color-positive-bg:#183b32; --color-positive-text:#bcebd9;
+  --color-warning-bg:#3d321f; --color-warning-text:#f4d799;
+  --color-info-bg:#1a373c; --color-info-text:#b7e7e3;
+  --color-backdrop:#00000088; --color-pattern:#7587a7; --opacity-pattern:.09;
+  --page-gradient:linear-gradient(135deg,#172438,#181f32 48%,#162b30);
+  --shadow-overlay:0 12px 40px #00000066;
+  --study-gradient:linear-gradient(120deg,#29435b,#3c426a 40%,#265345 75%,#26505b);
+  --palette-ink:var(--color-text);
+}
+body { color:var(--color-text);background-color:var(--color-page);background-image:var(--page-gradient); }
+body::before { background:var(--color-pattern);opacity:var(--opacity-pattern); }
+.card { background:var(--color-surface); }
+.btn-secondary { background:var(--color-surface);color:var(--color-text);--tw-ring-color:var(--color-border); }
+.btn-secondary:hover { background:var(--color-soft); }
+:root[data-theme] .app-header,:root[data-theme] .mobile-nav { background:var(--color-surface);border-color:var(--color-border); }
+:root[data-theme] .brand { color:var(--color-text); }
+:root[data-theme] .brand small,:root[data-theme] .nav-panel small,:root[data-theme] .nav-panel>p { color:var(--color-muted); }
+:root[data-theme] .nav-panel,:root[data-theme] .sheet-dialog,:root[data-theme] .control-sheet,:root[data-theme] .progress-toast { background:var(--color-surface);color:var(--color-text);border-color:var(--color-border);box-shadow:var(--shadow-overlay); }
+:root[data-theme] dialog::backdrop { background:var(--color-backdrop); }
+:root[data-theme] .group-trigger { color:var(--color-text); }
+:root[data-theme] .group-trigger:hover,:root[data-theme] .group-trigger.selected,:root[data-theme] .nav-panel a:hover,:root[data-theme] .nav-panel a[aria-current=page] { background:var(--color-soft);color:var(--color-text); }
+:root[data-theme] .note-errors { background:var(--color-warning-bg);color:var(--color-warning-text); }
+:root[data-theme] .note-plain { background:var(--color-info-bg);color:var(--color-info-text); }
+:root[data-theme] .check-row.is-done { background:var(--color-positive-bg);border-color:var(--color-border); }
+:root[data-theme] .check-row:hover { background:var(--color-soft); }
+/* Compatibility for existing Tailwind surfaces while components migrate to semantic tokens. */
+:root[data-theme=dark] :is(.text-slate-900,.text-slate-800,.text-slate-700,.text-slate-600) { color:var(--color-text); }
+:root[data-theme=dark] :is(.text-slate-500,.text-slate-400,.text-slate-300) { color:var(--color-muted); }
+:root[data-theme=dark] :is(.text-brand-700,.text-brand-800) { color:var(--color-accent); }
+:root[data-theme=dark] :is(.bg-white,.bg-white\/95,.bg-white\/50,.bg-slate-50,.bg-slate-100,.bg-brand-50) { background-color:var(--color-raised); }
+:root[data-theme=dark] :is(.border-slate-100,.border-slate-200,.border-slate-300) { border-color:var(--color-border); }
+:root[data-theme=dark] :is(.ring-slate-100,.ring-slate-200) { --tw-ring-color:var(--color-border); }
+:root[data-theme=dark] :is(input:not([type=range]):not([type=color]):not([type=checkbox]):not([type=radio]),select,textarea) { background-color:var(--color-raised);color:var(--color-text);border-color:var(--color-border); }
+:root[data-theme=dark] #main-content > div > header { background:var(--color-surface); }
+:root[data-theme=dark] :is(.node,.module,.parent,.grid-cell) { background-color:var(--color-raised);color:var(--color-text);border-color:var(--color-border); }
+:root[data-theme=dark] .node.selected { background:var(--study-gradient);color:var(--color-text); }
+:root[data-theme=dark] .fill { color:#243746; }
+:root[data-theme=dark] .text-gradient { background-image:linear-gradient(90deg,#b5d4e9,#b6bcef,#bcebd9); }
+:root[data-theme=dark] .sheet-heading button { background:var(--color-soft);color:var(--color-text); }
+:root[data-theme=dark] :is(.text-teal-800,.text-emerald-700) { color:var(--color-positive-text); }
+:root[data-theme=dark] :is(.bg-emerald-50,.bg-emerald-100) { background-color:var(--color-positive-bg); }
+:root[data-theme=dark] :is(.bg-amber-50) { background-color:var(--color-warning-bg); }
+:root[data-theme=dark] .text-amber-900 { color:var(--color-warning-text); }
+:root[data-theme=dark] :is(.position-window,.shape-preview) { background-color:var(--color-raised); }
+/* The iframe is a teaching document too; its author sets its own color scheme. */
+:root[data-theme=dark] .demo-link,:root[data-theme=dark] .live-link { background:var(--color-surface);padding:8px;color:var(--color-accent); }
+:root[data-theme=dark] .box-stage { background:var(--color-raised);color:#243746; }
+:root[data-theme=dark] .sample { background:var(--color-surface);color:var(--color-text); }
+:root[data-theme=dark] .sample p { color:var(--color-muted); }
+:root[data-theme=dark] .placeholder { color:var(--color-text); }
+:root[data-theme=dark] .card { --tw-ring-color:var(--color-border); }
+:root[data-theme=dark] .btn-primary { color:var(--color-text); }

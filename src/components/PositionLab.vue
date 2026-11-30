@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import {effectiveTheme} from '@/store/preferences'
 import ResponsiveControls from './ResponsiveControls.vue'
 const position = ref('relative')
 const descriptions = {
@@ -10,6 +11,7 @@ const descriptions = {
   sticky: 'Прокрутите мини-окно: блок сначала движется, затем прилипает в 12px от верхнего края. В конце родителя закрепление заканчивается.',
 }
 const document = computed(() => `<!doctype html><html lang="ru"><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+:root{color-scheme:${effectiveTheme.value}}${effectiveTheme.value === 'dark' ? 'body{background:#202d3e!important;color:#e5edf5!important}.intro,.tail{color:#afbdd0!important}.neighbor{background:#29394d!important}.target{color:#243746!important}' : ''}
 *{box-sizing:border-box}body{margin:0;padding:16px;font:14px system-ui;color:#334155;background:#f8fafc}.intro{height:90px;color:#64748b}.parent{position:relative;border:2px solid #0284c7;padding:16px;min-height:650px}.neighbor,.target{padding:16px;border-radius:8px;margin:12px 0}.neighbor{background:#e2e8f0}.target{background:#a3e5d7;position:${position.value};${position.value === 'static' ? '' : 'top:12px;left:12px;'}z-index:1;max-width:220px}.tail{height:380px;padding-top:36px;color:#64748b}.marker{font-size:12px;color:#0369a1}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><div class="intro">Мини-окно браузера ↕<br>Прокрутите эту область</div><section class="parent"><span class="marker">Родитель · position: relative</span><div class="neighbor">Сосед A</div><div class="target">Выбранный блок<br><strong>${position.value}</strong></div><div class="neighbor">Сосед B</div><p>Содержимое родителя</p></section><div class="tail">Родитель закончился. Страница продолжается.</div>${position.value === 'sticky' ? '<script>addEventListener("load",()=>requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:280,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}))));<\/script>' : ''}</body></html>`)
 </script>

@@ -1,46 +1,37 @@
 import { defineStore } from 'pinia'
-import { loadWebProgress, saveWebProgress, localDay } from '../utils/webProgress'
-
+import { loadWebProgress, updateWebProgress, localDay } from '../utils/webProgress.js'
+const storage = {getItem:key => window.localStorage.getItem(key),setItem:(key,value) => window.localStorage.setItem(key,value)}
+const addDay = data => { const day=localDay(); if (!data.prepDays.includes(day)) data.prepDays.push(day) }
 export const useWebProgressStore = defineStore('webdesign-progress', {
-  state: () => {
-    const loaded = loadWebProgress({ getItem: key => window.localStorage.getItem(key) })
-    return { ...loaded.data, storageError: loaded.error, readBlocked: Boolean(loaded.error) }
-  },
-  actions: {
-    persist() {
-      if (this.readBlocked) return
-      this.storageError = saveWebProgress({ setItem: (key, value) => window.localStorage.setItem(key, value) }, this.$state)
+  state:() => {const loaded=loadWebProgress(storage);return {...loaded.data,storageError:loaded.error,readBlocked:!!loaded.error,lastSavedAt:null}},
+  actions:{
+    commit(change) {
+      const memoryOnly = !!this.storageError || this.readBlocked
+      const result = updateWebProgress(storage,this.$state,change,memoryOnly)
+      const previousError = this.storageError
+      this.$patch(state => {for(const [key,value] of Object.entries(result.data))state[key]=value})
+      this.readBlocked ||= result.readBlocked
+      this.storageError = result.error || (memoryOnly ? previousError : '')
+      if (!this.storageError) this.lastSavedAt = Date.now()
     },
-    recordPrepDay() {
-      const day = localDay()
-      if (!this.prepDays.includes(day)) this.prepDays.push(day)
+    syncFromStorage() {
+      if (this.storageError) return
+      const loaded=loadWebProgress(storage)
+      if (loaded.error) {this.storageError=loaded.error;this.readBlocked=true;return}
+      this.$patch(state => {for(const [key,value] of Object.entries(loaded.data))state[key]=value})
     },
-    markCard(id, status) { this.marks[id] = status; this.recordPrepDay(); this.persist() },
-    resetCards(ids) { ids.forEach(id => delete this.marks[id]); this.persist() },
-    saveCardSession(session) { this.cardSession = session; this.persist() },
-    setCourseworkItem(id, checked) {
-      if (checked) this.coursework[id] = true
-      else delete this.coursework[id]
-      this.persist()
-    },
-    resetCoursework() { this.coursework = {}; this.persist() },
-    setLearned(ids, learned) {
-      this.learnedTopics = learned ? [...new Set([...this.learnedTopics, ...ids])] : this.learnedTopics.filter(id => !ids.includes(id))
-      this.recordPrepDay(); this.persist()
-    },
-    recordExercise(id, correct) {
-      const previous = this.exercises[id] || { attempts: 0, correctAttempts: 0 }
-      this.exercises[id] = { attempts: previous.attempts + 1, correctAttempts: previous.correctAttempts + Number(correct), at: Date.now() }
-      this.recordPrepDay(); this.persist()
-    },
-    rememberActivity(path, label) { this.lastActivity = { path, label, at: Date.now() }; this.persist() },
-    dismissWarmup(day = localDay()) { this.warmupDay = day; this.persist() },
-    saveAttempt(item) {
-      if (this.attempts.some(attempt => attempt.id === item.id)) return false
-      this.attempts.push(item)
-      this.recordPrepDay()
-      this.persist()
-      return true
-    },
+    persist(){ this.commit(data => { data.prepDays=[...new Set([...data.prepDays,...this.prepDays])] }) },
+    recordPrepDay(){ addDay(this) },
+    markCard(id,status){this.commit(data => {data.marks[id]=status;addDay(data)})},
+    resetCards(ids){this.commit(data => ids.forEach(id => delete data.marks[id]))},
+    saveCardSession(session){this.commit(data => {data.cardSession=session})},
+    setCourseworkItem(id,checked){this.commit(data => {if(checked)data.coursework[id]=true;else delete data.coursework[id]})},
+    resetCoursework(){this.commit(data => {data.coursework={}})},
+    setLearned(ids,learned){this.commit(data => {data.learnedTopics=learned ? [...new Set([...data.learnedTopics,...ids])] : data.learnedTopics.filter(id => !ids.includes(id));addDay(data)})},
+    recordExercise(id,correct){this.commit(data => {const old=data.exercises[id]||{attempts:0,correctAttempts:0};data.exercises[id]={attempts:old.attempts+1,correctAttempts:old.correctAttempts+Number(correct),at:Date.now()};addDay(data)})},
+    rememberActivity(path,label){this.commit(data => {data.lastActivity={path,label,at:Date.now()}})},
+    dismissWarmup(day=localDay()){this.commit(data => {data.warmupDay=day})},
+    markReleaseSeen(id){this.commit(data => {data.seenReleases=[...new Set([...data.seenReleases,id])]})},
+    saveAttempt(item){let saved=false;this.commit(data => {if(data.attempts.some(a => a.id===item.id))return;data.attempts.push(item);addDay(data);saved=true});return saved},
   },
 })
