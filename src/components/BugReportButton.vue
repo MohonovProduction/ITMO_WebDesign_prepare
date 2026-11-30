@@ -3,6 +3,7 @@ import { bugReportUrl } from '@/utils/bugReport'
 import { currentRelease } from '@/data/releases'
 import { effectiveTheme } from '@/store/preferences'
 import { ref } from 'vue'
+defineProps({ showLabel: { type:Boolean, default:false } })
 const href = ref('https://t.me/mohonovproduction')
 function prepare(event) {
   href.value = bugReportUrl({
@@ -14,7 +15,8 @@ function prepare(event) {
 }
 </script>
 <template>
-  <a :href="href" class="btn-secondary btn-icon" target="_blank" rel="noopener noreferrer" aria-label="Сообщить об ошибке в Telegram" title="Сообщить об ошибке — в Telegram откроется черновик с адресом страницы и данными браузера" @pointerdown="prepare" @focus="prepare" @click="prepare">
+  <a :href="href" class="btn-secondary" :class="{ 'btn-icon':!showLabel }" target="_blank" rel="noopener noreferrer" aria-label="Сообщить об ошибке в Telegram" title="Сообщить об ошибке — в Telegram откроется черновик с адресом страницы и данными браузера" @pointerdown="prepare" @focus="prepare" @click="prepare">
     <span class="material-symbols-rounded" aria-hidden="true">bug_report</span>
+    <span v-if="showLabel">Сообщить об ошибке</span>
   </a>
 </template>
