@@ -130,7 +130,7 @@ body::before {
     transform: scaleX(1);
   }
   .btn-secondary {
-    @apply btn bg-white text-slate-700 ring-1 ring-inset ring-slate-200 hover:bg-slate-50;
+    @apply btn bg-white text-slate-700;
   }
   .btn-success {
     @apply btn text-white;
@@ -147,7 +147,7 @@ body::before {
     background-color: #65548f;
   }
   .card {
-    @apply rounded-2xl bg-white/95 shadow-sm ring-1 ring-slate-100 backdrop-blur-sm;
+    @apply rounded-2xl bg-white/95 shadow-sm backdrop-blur-sm;
   }
   .chip {
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;

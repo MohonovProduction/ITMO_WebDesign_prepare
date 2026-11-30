@@ -88,7 +88,7 @@ gap: 16px;</code></pre>
 
 <style scoped>
 .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; }
-label { display:flex; flex-direction:column; gap:6px; font-size:14px; color:#475569; }
+label { display:flex; flex-direction:column; gap:6px; font-size:14px; color:var(--color-muted); }
 .control-label { font-size:14px; color:#475569; }
 .chip-group { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
 .chip-group button { border-radius:999px; padding:8px 12px; background:#f1f5f9; color:#475569; min-height:44px; font:13px monospace; transition:background-color 160ms,color 160ms; }

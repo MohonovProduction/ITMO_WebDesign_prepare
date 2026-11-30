@@ -34,7 +34,7 @@ function restart() { index.value = 0; answers.value = {}; initialProgress = trai
     <Transition name="question" mode="out-in"><div :key="task.id">
       <div class="my-4 text-base leading-relaxed font-medium"><RichText :text="task.question" /></div>
       <p v-if="task.format" class="mb-3 text-xs font-semibold text-brand-700">{{ task.format }}</p>
-      <div role="group" aria-label="Варианты ответа" class="flex flex-wrap gap-3"><button v-for="option in task.options" :key="option" class="btn-secondary" :class="answer === option ? 'ring-2 ring-brand-700' : ''" :disabled="!!answer" @click="choose(option, $event)">{{ option }}</button></div>
+      <div role="group" aria-label="Варианты ответа" class="flex flex-wrap gap-3"><button v-for="option in task.options" :key="option" class="btn-secondary" :class="answer === option ? 'is-selected' : ''" :disabled="!!answer" @click="choose(option, $event)">{{ option }}</button></div>
       <div v-if="answer" role="status" class="mt-4 rounded-xl bg-brand-50 p-4"><p class="font-bold">{{ answer === task.answer ? 'Верно!' : 'Разберёмся вместе' }}</p><p class="mt-2 text-sm">{{ task.explanation }}</p><p v-if="answer !== task.answer" class="mt-2 text-sm">Правильный ответ: <strong>{{ task.answer }}</strong>.</p><RouterLink v-if="task.conceptId" :to="{path:'/theory',query:{topic:task.topic,concept:task.conceptId}}" class="mt-3 inline-block text-sm font-semibold underline" @click="emit('open-theory')">Разобрать термин в теории →</RouterLink></div>
     </div></Transition>
     <button v-if="answer && index < questions.length - 1" class="btn-primary mt-4" @click="index++">Следующий вопрос →</button>

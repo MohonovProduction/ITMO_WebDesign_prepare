@@ -28,10 +28,11 @@ const options = agileReference.map(t => ({id:t.slug,label:t.term}))
 .cycle-steps { margin-top:20px;display:flex;flex-direction:column;gap:18px; }
 .cycle-steps li { position:relative; }
 .cycle-steps li:not(:last-child)::after { content:'↓';position:absolute;bottom:-19px;left:23px;color:#596da8; }
-.cycle-step { display:flex;gap:12px;width:100%;text-align:left;padding:14px;border:1px solid #cbd7f1;border-radius:14px;background:#f8fafc;transition:background .2s,box-shadow .2s;min-height:64px; }
-.cycle-step.chosen { background:var(--study-gradient);box-shadow:0 0 0 2px #596da8; }
-.cycle-step:hover { border-color:#596da8; }
-.step-number { display:flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border-radius:50%;background:#ffffffb3;font-size:12px;font-weight:700; }
+.cycle-step { display:flex;gap:12px;width:100%;text-align:left;padding:14px;border:0;border-radius:14px;background:var(--glass-control);color:var(--color-text);transition:background .2s,box-shadow .2s;min-height:64px; }
+.cycle-step.chosen { background:var(--gradient-selected);color:var(--color-selected-text);box-shadow:var(--shadow-glass); }
+.cycle-step:hover:not(.chosen) { background:var(--color-soft); }
+.step-number { display:flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--glass-control);color:inherit;font-size:12px;font-weight:700; }
+.chosen .step-number { background:rgb(255 255 255 / 65%); }
 .term-enter-active,.term-leave-active { transition:opacity .18s,transform .18s; }
 .term-enter-from,.term-leave-to { opacity:0;transform:translateY(6px); }
 @media(min-width:1024px) { .agile-layout { grid-template-columns:320px minmax(0,1fr);align-items:start; }.cycle { position:sticky;top:96px; } }

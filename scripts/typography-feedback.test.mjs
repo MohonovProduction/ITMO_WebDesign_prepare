@@ -31,3 +31,11 @@ test('completion toast shows dashboard totals and does not invent gains on repea
   assert.equal(completionRows(after, after)[0].change,'Без новых решений')
   assert.equal(completionRows({mastered:0,accuracy:null,attempts:0},after)[1].before,'—')
 })
+
+test('tipograph preserves URLs, nested code punctuation and multiline indentation', () => {
+  const url = 'https://example.com/a--b?q="text"'
+  assert.ok(formatStudyText(`Откройте ${url}`).includes(url))
+  const code = '  .card > input[type="email"] {\n    margin: 0  2px;\n  }'
+  assert.ok(formatStudyText(`"Пример"\n\`\`\`css\n${code}\n\`\`\``).includes(code))
+  assert.equal(formatStudyText('`a -- b` и `"c"`'), '`a -- b` и\u00a0`"c"`')
+})

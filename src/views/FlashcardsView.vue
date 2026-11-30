@@ -85,7 +85,7 @@ watch([activeDeck, topic, filter, () => current.value?.id], () => {
     <div class="min-w-0 flex flex-col gap-5">
     <details class="card p-4"><summary class="cursor-pointer font-semibold">Фильтр по теме: {{ topicLabel }}</summary><div class="mt-4"><ChoiceChips :model-value="topic" :options="topicOptions" label="Тема повторения" @update:model-value="selectTopic" /></div></details>
     <div class="flex gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-4 sm:overflow-visible">
-      <button v-for="deck in WEB_DECKS" :key="deck.id" class="flex min-w-[9rem] flex-none flex-col items-center gap-0.5 rounded-xl px-3 py-3 text-center transition sm:min-w-0" :class="activeDeck === deck.id ? 'bg-brand-gradient text-slate-800 shadow-sm' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'" @click="selectDeck(deck.id)">
+      <button v-for="deck in WEB_DECKS" :key="deck.id" :aria-pressed="activeDeck === deck.id" class="flex min-w-[9rem] flex-none flex-col items-center gap-0.5 rounded-xl px-3 py-3 text-center transition sm:min-w-0" :class="activeDeck === deck.id ? 'bg-brand-gradient text-slate-800 shadow-sm' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'" @click="selectDeck(deck.id)">
         <span class="emoji text-xl">{{ deck.icon }}</span>
         <span class="text-sm font-semibold">{{ deck.title }}</span>
         <span class="text-[11px] opacity-80">{{ deck.hint }}</span>

@@ -30,7 +30,7 @@ onBeforeUnmount(() => {window.removeEventListener('storage',sync);window.removeE
   <ProgressToast />
   <p v-if="store.storageError" role="status" class="mx-auto mt-4 w-full max-w-5xl rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{{ store.storageError }}</p>
 
-  <main id="main-content" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-4 pb-24 pt-6 sm:px-6">
+  <main id="main-content" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-4 pb-24 pt-28 sm:px-6 sm:pt-32">
     <RouterView v-slot="{ Component }">
       <Transition name="fade" mode="out-in">
         <component :is="Component" />
@@ -38,10 +38,14 @@ onBeforeUnmount(() => {window.removeEventListener('storage',sync);window.removeE
     </RouterView>
   </main>
 
-  <footer class="border-t border-slate-200/70 bg-white/50 backdrop-blur-sm">
+  <footer class="app-footer">
     <div class="mx-auto flex w-full max-w-5xl flex-col items-center gap-3 px-4 py-6 text-center sm:px-6">
       <p class="text-sm font-medium text-slate-600">Разработано с любовью к дизайну <span class="material-symbols-rounded text-gradient" style="font-size: 1.6rem">favorite</span></p>
       <p class="text-xs text-slate-400">Университет ИТМО, Санкт-Петербург, 2026</p>
+      <nav aria-label="Контакты и исходный код" class="flex flex-wrap justify-center gap-3">
+        <a href="https://github.com/MohonovProduction/ITMO_WebDesign_prepare" target="_blank" rel="noopener noreferrer" class="btn-secondary"><span class="material-symbols-rounded" aria-hidden="true">code</span>GitHub проекта</a>
+        <a href="https://t.me/mohonovschannel" target="_blank" rel="noopener noreferrer" class="btn-secondary"><span class="material-symbols-rounded" aria-hidden="true">send</span>Мой Telegram</a>
+      </nav>
       <StorageStatus/>
       <button class="btn-secondary" @click="newsOpen = true">Что нового?</button>
     </div>
